@@ -1,0 +1,124 @@
+<form id="basicForm">
+    <label>Name:</label><br>
+    <input type="text" name="name"><br><br>
+
+    <label>Username:</label><br>
+    <input type="text" name="username"><br><br>
+
+    <label>Password:</label><br>
+    <input type="text" name="password"><br><br>
+
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male"> Male<br>
+    <input type="radio" name="gender" value="Female"> Female<br><br>
+
+    <label>Course:</label><br>
+    <select name="course">
+        <option value="CS">Computer Science</option>
+        <option value="IT">Information Technology</option>
+        <option value="AI">Artificial Intelligence</option>
+    </select><br><br>
+
+    <label>Social Media:</label><br>
+    <select name="social">
+        <option value="IG">Instagram</option>
+        <option value="FB">Facebook</option>
+        <option value="SC">Snapchat</option>
+    </select><br><br>
+
+    <label>Message:</label><br>
+    <textarea name="message"></textarea><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<script>
+document.getElementById("basicForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // stop page reload
+
+    const formData = new FormData(this);
+
+    const data = {
+        name: formData.get("name"),
+        username: formData.get("username"),
+        password: formData.get("password"),
+        gender: formData.get("gender"),
+        course: formData.get("course"),
+        social: formData.get("social"),
+        message: formData.get("message")
+    };
+
+    console.log("Form Data:", data);
+
+    alert("Form submitted successfully.\nCheck console for data.");
+});
+</script>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fafafa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+}
+
+form {
+    width: 350px;
+    margin: 60px auto;
+    background: #ffffff;
+    border: 1px solid #dbdbdb;
+    padding: 40px;
+    text-align: center;
+}
+
+h2 {
+    font-family: cursive;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: none;
+}
+
+input[type="radio"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+input[type="submit"], input[type="reset"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #0095f6;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+input[type="reset"] {
+    background-color: #b2dffc;
+}
+
+input[type="submit"]:hover {
+    background-color: #1877f2;
+}
+</style>
+
+
+
